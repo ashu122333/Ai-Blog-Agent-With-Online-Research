@@ -11,6 +11,8 @@ from pydantic import BaseModel, Field, SecretStr
 from jwt import InvalidTokenError
 
 from src.graph import create_graph
+from dotenv import load_dotenv
+load_dotenv()
 
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 logger = logging.getLogger("blog-agent-api")
@@ -73,7 +75,7 @@ def health():
     return {"status": "healthy"}
 
 
-@app.post("/auth/login", response_model=TokenResponse)
+@app.post("/auth/login", response_model=TokenResponse) 
 def login(payload: LoginRequest):
     import hmac
 
